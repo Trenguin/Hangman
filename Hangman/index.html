@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hangman</title>
+  <link rel="stylesheet" href="style/style.css">
+  <script src="scripts/script.js" defer></script>
+</head>
+<body>
+  <main class="gameBox">
+    <header class="gameHeader">
+      <h1>Hangman</h1>
+      <p class="subTitle">Take a guess</p>
+    </header>
+
+    <section class="gameBoard">
+      <div class="picBox">
+        <img id="rigbyPic" src="images/start.png" alt="Rigby stage 0">
+        <p class="livesText">
+          Incorrect Guesses: <span id="wrongCount">0</span> / <span id="maxWrong">5</span>
+        </p>
+      </div>
+
+      <div class="playBox">
+        <div class="hintBox">
+          <span class="hintLabel">Hint:</span>
+          <p id="hintText">Loading hint...</p>
+        </div>
+
+        <div id="wordArea" class="wordArea" aria-live="polite"></div>
+
+        <form id="guessForm" class="guessForm" autocomplete="off">
+          <label for="letterInput" class="srOnly">Enter a letter</label>
+          <input
+            type="text"
+            id="letterInput"
+            maxlength="1"
+            placeholder="Type A-Z"
+            aria-label="Enter a single letter"
+          >
+          <button type="submit" id="guessBtn" class="mainBtn">Guess</button>
+        </form>
+
+        <p id="statusMsg" class="statusMsg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="keysArea">
+      <div id="letterButtons" class="letterButtons" role="group" aria-label="Letter keyboard"></div>
+    </section>
+  </main>
+
+  
+  <div id="endPopup" class="endPopup hidden" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+    <div class="popupBox">
+      <h2 id="endTitle">You Won!</h2>
+      <p id="endText"></p>
+      <p class="answerText">The word was: <strong id="answerWord"></strong></p>
+      <button id="playAgainBtn" class="mainBtn">Play Again</button>
+    </div>
+  </div>
+</body>
+</html>

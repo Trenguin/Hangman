@@ -1,0 +1,325 @@
+
+$bgColor: #0f172a;
+$cardBg: #1e293b;
+$btnBg: #334155;
+$mainText: #f8fafc;
+$mutedText: #94a3b8;
+$accentColor: #38bdf8;
+$accentHover: #0ea5e9;
+$winGreen: #22c55e;
+$loseRed: #ef4444;
+$boxRadius: 12px;
+
+
+@mixin flexCenter($dir: row, $gap: 0) {
+  display: flex;
+  flex-direction: $dir;
+  justify-content: center;
+  align-items: center;
+  gap: $gap;
+}
+
+@mixin btnStyle($bg, $hoverBg, $textColor: #0f172a) {
+  background-color: $bg;
+  color: $textColor;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+
+  &:hover:not(:disabled) {
+    background-color: $hoverBg;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background-color: $bgColor;
+  color: $mainText;
+  min-height: 100vh;
+  @include flexCenter(column);
+  padding: 1rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.gameBox {
+  background-color: $cardBg;
+  width: 100%;
+  max-width: 860px;
+  border-radius: $boxRadius;
+  padding: 1.25rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.gameHeader {
+  text-align: center;
+  margin-bottom: 1.5rem;
+
+  h1 {
+    font-size: 1.85rem;
+    letter-spacing: 2px;
+    color: $accentColor;
+  }
+
+  .subTitle {
+    color: $mutedText;
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+  }
+}
+
+.gameBoard {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 1.75rem;
+}
+
+.picBox {
+  @include flexCenter(column, 1rem);
+  background-color: $bgColor;
+  padding: 1.25rem;
+  border-radius: $boxRadius;
+
+  img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .livesText {
+    font-size: 1rem;
+    color: $mutedText;
+
+    span {
+      color: $mainText;
+      font-weight: 700;
+    }
+  }
+}
+
+.playBox {
+  @include flexCenter(column, 1.25rem);
+  width: 100%;
+}
+
+.hintBox {
+  background-color: rgba($accentColor, 0.1);
+  border-left: 4px solid $accentColor;
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+  width: 100%;
+
+  .hintLabel {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: $accentColor;
+    font-weight: 700;
+  }
+
+  p {
+    margin-top: 0.25rem;
+    color: $mainText;
+    line-height: 1.4;
+  }
+}
+
+.wordArea {
+  @include flexCenter(row, 0.4rem);
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+
+  .letterSpot {
+    width: 34px;
+    height: 42px;
+    border-bottom: 3px solid $accentColor;
+    font-size: 1.5rem;
+    font-weight: 700;
+    @include flexCenter();
+    text-transform: uppercase;
+  }
+}
+
+.guessForm {
+  @include flexCenter(row, 0.75rem);
+  width: 100%;
+
+  input {
+    width: 120px;
+    padding: 0.65rem;
+    font-size: 1.1rem;
+    text-align: center;
+    text-transform: uppercase;
+    border-radius: 8px;
+    border: 2px solid $btnBg;
+    background-color: $bgColor;
+    color: $mainText;
+
+    &:focus {
+      outline: none;
+      border-color: $accentColor;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+    }
+  }
+}
+
+.mainBtn {
+  @include btnStyle($accentColor, $accentHover);
+  padding: 0.7rem 1.4rem;
+  font-size: 1rem;
+}
+
+.statusMsg {
+  min-height: 1.25rem;
+  font-size: 0.9rem;
+  color: $mutedText;
+  text-align: center;
+}
+
+.letterButtons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+  gap: 0.45rem;
+
+  .keyBtn {
+    @include btnStyle($btnBg, $accentColor, $mainText);
+    padding: 0.7rem 0;
+    font-size: 0.95rem;
+
+    &:hover:not(:disabled) {
+      color: $bgColor;
+    }
+
+    &.rightKey {
+      background-color: $winGreen;
+      color: $bgColor;
+      opacity: 0.85;
+    }
+
+    &.wrongKey {
+      background-color: $loseRed;
+      color: $mainText;
+      opacity: 0.55;
+    }
+  }
+}
+
+.endPopup {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.82);
+  @include flexCenter();
+  padding: 1rem;
+  opacity: 0;
+
+  &.hidden {
+    display: none;
+  }
+
+  .popupBox {
+    background-color: $cardBg;
+    border: 1px solid $btnBg;
+    padding: 1.75rem;
+    border-radius: $boxRadius;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+
+    h2 {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+
+      &.winColor {
+        color: $winGreen;
+      }
+
+      &.loseColor {
+        color: $loseRed;
+      }
+    }
+
+    p {
+      color: $mutedText;
+      margin-bottom: 1rem;
+    }
+
+    .answerText {
+      color: $mainText;
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+
+      strong {
+        color: $accentColor;
+        letter-spacing: 2px;
+      }
+    }
+  }
+}
+
+// Tablet & Desktop
+@media (min-width: 700px) {
+  body {
+    padding: 1.5rem;
+  }
+
+  .gameBox {
+    padding: 2rem;
+  }
+
+  .gameHeader {
+    margin-bottom: 1.75rem;
+
+    h1 {
+      font-size: 2.25rem;
+    }
+  }
+
+  .gameBoard {
+    grid-template-columns: 1fr 1.3fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .wordArea {
+    gap: 0.5rem;
+
+    .letterSpot {
+      width: 40px;
+      height: 48px;
+      font-size: 1.75rem;
+    }
+  }
+
+  .letterButtons {
+    grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+    gap: 0.5rem;
+  }
+}
